@@ -62,10 +62,16 @@ def create_app(base_dir: str | Path | None = None, embedder=None, load_samples: 
 
     app = FastAPI(title="LPU AcademicAssist AI", version="1.0.0", lifespan=lifespan)
     app.add_middleware(
-        CORSMiddleware,
-        allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:4173"],
-        allow_methods=["*"], allow_headers=["*"],
-    )
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:4173",
+        "https://lpu-academic-assist-ai.vercel.app",
+    ],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
     def pipe() -> RAGPipeline:
         return app.state.pipeline
